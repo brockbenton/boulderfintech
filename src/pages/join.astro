@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro";
+import ExternalLink from "../components/ExternalLink.astro";
+import { site } from "../data/site";
+
+const { join } = site;
+const cta = join.formUrl || `mailto:${site.email}`;
+const community = join.community.filter((c) => c.url);
+---
+<Base title="Join" page="join" description={join.description} tight>
+  <div class="page-head wrap">
+    <h1>{join.heading}</h1>
+  </div>
+
+  <section class="page-section center flush-top">
+    <div class="wrap">
+      <p class="lede-center first">{join.intro}</p>
+      <figure class="figure"><img class="photo" src={site.photos.hall.src} alt={site.photos.hall.alt} width="1600" height="900" loading="lazy" /></figure>
+    </div>
+  </section>
+
+  <section class="page-section center">
+    <div class="wrap">
+      <h2>{join.whenHeading}</h2>
+      <p class="meet-big">{join.when}<br />in {join.where}</p>
+      {join.formUrl
+        ? <ExternalLink class="btn-line" href={cta} icon>{join.formLabel}</ExternalLink>
+        : <a class="btn-line" href={cta}>{join.formLabel}</a>}
+    </div>
+  </section>
+
+  {community.length > 0 && (
+    <section class="page-section center">
+      <div class="wrap">
+        <h2>{join.loopHeading}</h2>
+        <ul class="ledger">
+          {community.map((c) => <li><ExternalLink href={c.url}>{c.name}</ExternalLink></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+</Base>
