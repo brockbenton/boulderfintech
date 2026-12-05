@@ -1,0 +1,68 @@
+---
+import "../styles/global.css";
+import ExternalLink from "../components/ExternalLink.astro";
+import { site } from "../data/site";
+
+interface Props { title?: string; description?: string; page?: string; hero?: boolean; tight?: boolean }
+const { title, description = `${site.name}, formerly ${site.formerName}, is the University of Colorado Boulder student club for fintech and crypto. Founded in ${site.founded}.`, page = "", hero = false, tight = false } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · Formerly ${site.formerName}`;
+const links = [
+  { href: "/join/", label: "Join", id: "join" },
+  { href: "/team/", label: "Team", id: "team" },
+];
+---
+<!doctype html>
+<html lang="en" class={hero ? "has-hero" : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={hero ? "#7a7066" : "#ffffff"} />
+    <link rel="icon" type="image/svg+xml" href="/assets/mark.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class={`site-header${hero ? " on-hero" : ""}`}>
+      <div class="wrap">
+        <a class="wordmark" href="/"><svg class="mark" viewBox="5 8 23 19" aria-hidden="true"><path fill="currentColor" d="M6 26h4l5-13h-4zM13 26h4l6-17h-4zM20 26h4l3-8h-4z" /></svg>{site.name}</a>
+        <nav class="nav" aria-label="Main">
+          {links.map((l) => <a href={l.href} aria-current={page === l.id ? "page" : undefined}>{l.label}</a>)}
+          <ExternalLink class="ocp" href={site.ocpUrl} icon>OCP</ExternalLink>
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class={`site-footer${tight ? " tight" : ""}`}>
+      <div class="wrap">
+        <p class="copyright">© {site.year} {site.name}</p>
+        <div class="footer-links">
+          <a class="footer-email" href={`mailto:${site.email}`}>{site.email}</a>
+          <ul class="socials">
+            {site.socials.filter((s) => s.url).map((s) => (
+              <li><ExternalLink href={s.url} hint={false} aria-label={`${s.name} (opens in a new tab)`}><img src={s.icon} alt="" /></ExternalLink></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </footer>
+    {hero && (
+      <script is:inline>
+        // Past the middle of the page, switch the page background to white so bouncing at the bottom shows white (the footer).
+        (function () {
+          var root = document.documentElement;
+          function update() {
+            var max = root.scrollHeight - window.innerHeight;
+            root.classList.toggle("at-bottom", window.scrollY >= max / 2);
+          }
+          update();
+          window.addEventListener("scroll", update, { passive: true });
+          window.addEventListener("resize", update);
+        })();
+      </script>
+    )}
+  </body>
+</html>
