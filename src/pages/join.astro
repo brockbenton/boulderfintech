@@ -24,8 +24,8 @@ const community = join.community.filter((c) => c.url);
       <h2>{join.whenHeading}</h2>
       <p class="meet-big">{join.when}<br />in {join.where}</p>
       {join.formUrl
-        ? <ExternalLink class="btn-line" href={cta} icon>{join.formLabel}</ExternalLink>
-        : <a class="btn-line" href={cta}>{join.formLabel}</a>}
+        ? <ExternalLink class="btn" href={cta}>{join.formLabel}</ExternalLink>
+        : <a class="btn" href={cta}>{join.formLabel}</a>}
     </div>
   </section>
 
