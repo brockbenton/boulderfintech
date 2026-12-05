@@ -1,0 +1,50 @@
+---
+import { site } from "../data/site";
+import ExternalLink from "./ExternalLink.astro";
+
+const scale = 1.25;
+---
+<section class="belt" aria-labelledby="belt-heading">
+  <div class="wrap belt-head">
+    <h2 id="belt-heading">{site.belt.heading}</h2>
+    <p>{site.belt.sub}</p>
+  </div>
+  <div class="marquee">
+    <div class="marquee-track">
+      {[false, true, true, true].map((dup) => (
+        <ul class="marquee-set" aria-hidden={dup ? "true" : undefined}>
+          {site.companies.map((c) => (
+            <li>
+              <ExternalLink class="logo-card" href={c.url} hint={!dup} tabindex={dup ? -1 : undefined}>
+                {c.logo
+                  ? <img src={c.logo} alt={dup ? "" : c.name} style={`height:${Math.round((c.height ?? 24) * scale)}px`} />
+                  : <span class="wordmark-text">{c.name}</span>}
+              </ExternalLink>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  // Ease the belt down to a slow drift while the cursor is on a logo (not the empty space around), and back up after.
+  const belt = document.querySelector<HTMLElement>(".belt");
+  const anims = belt ? belt.querySelector<HTMLElement>(".marquee-track")?.getAnimations() ?? [] : [];
+  if (belt && anims.length && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let rate = 1, target = 1, raf = 0;
+    const tick = () => {
+      rate += (target - rate) * 0.08;
+      if (Math.abs(target - rate) < 0.005) rate = target;
+      anims.forEach((a) => (a.playbackRate = rate));
+      raf = rate === target ? 0 : requestAnimationFrame(tick);
+    };
+    const to = (t: number) => { target = t; if (!raf) raf = requestAnimationFrame(tick); };
+    const card = (el: EventTarget | null) => (el instanceof Element ? el.closest(".logo-card") : null);
+    belt.addEventListener("pointerover", (e) => { if (e.pointerType === "mouse" && card(e.target)) to(0.12); });
+    belt.addEventListener("pointerout", (e) => { if (card(e.target) && !card(e.relatedTarget)) to(1); });
+    belt.addEventListener("focusin", () => to(0.12));
+    belt.addEventListener("focusout", () => to(1));
+  }
+</script>
