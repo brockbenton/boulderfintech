@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/Base.astro";
+import Marquee from "../components/Marquee.astro";
+import ExternalLink from "../components/ExternalLink.astro";
+import { site } from "../data/site";
+
+const { photos: p, home } = site;
+---
+<Base hero>
+  <section class="hero-full">
+    <img src={p.group.src} alt={p.group.alt} width="1600" height="1200" fetchpriority="high" />
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div>
+        <h1>{site.name.split(" ")[0]} <span>{site.name.split(" ").slice(1).join(" ")}</span></h1>
+        <p class="meta">Formerly {site.formerName} · Est. {site.founded}</p>
+        <p class="lede">{home.lede}</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="/join/">Join the club</a>
+        <a class="btn-ghost" href="/team/">Meet the team</a>
+      </div>
+    </div>
+  </section>
+
+  <Marquee />
+
+  <section class="section">
+    <div class="wrap">
+      <h2>{home.whatWeDo}</h2>
+      {home.rows.map((r, i) => (
+        <div class={`row${i % 2 ? " flip" : ""}`}>
+          <img class="photo" src={r.photo.src} alt={r.photo.alt} width="800" height="600" loading="lazy" />
+          <div>
+            <h3>{r.title}</h3>
+            <p>{r.text}</p>
+            {r.list && (
+              <ul class="chips" aria-label={r.label}>
+                {r.list.map((c) => <li><ExternalLink href={c.url}><span class="name">{c.name}</span>{c.detail && <span class="detail">{c.detail}</span>}</ExternalLink></li>)}
+              </ul>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="story center">
+    <div class="wrap">
+      <p class="meta">Our story</p>
+      <p class="story-line">Started in {site.founded} as {site.formerName}. Becomes {site.name} in {site.rebranded}.</p>
+      <p class="lede-center">{home.story}</p>
+    </div>
+  </section>
+</Base>

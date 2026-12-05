@@ -1,0 +1,61 @@
+---
+import Base from "../layouts/Base.astro";
+import ExternalLink from "../components/ExternalLink.astro";
+import { site } from "../data/site";
+
+const t = site.teamPage;
+const initials = (name: string) => name.split(/\s+/).map((p) => p[0]).slice(0, 2).join("").toUpperCase();
+---
+<Base title="Team" page="team" description={t.description}>
+  <div class="page-head wrap">
+    <h1>{t.heading}</h1>
+  </div>
+
+  <section class="page-section center tight-top">
+    <div class="wrap">
+      <h2>{t.execHeading}</h2>
+      <ul class="team-grid">
+        {site.exec.map((m) => (
+          <li class="member">
+            {m.photo
+              ? <img class="avatar" src={m.photo} alt={`Photo of ${m.name}`} width="128" height="128" />
+              : <div class="avatar" aria-hidden="true">{initials(m.name)}</div>}
+            <h3>{m.name}</h3>
+            <p class="role">{m.role}</p>
+            <ul class="links">
+              {[["LinkedIn", m.linkedin], ["X", m.x], ["Website", m.website]].filter(([, url]) => url).map(([label, url]) => (
+                <li><ExternalLink href={url!}>{label}<span class="sr-only"> for {m.name}</span></ExternalLink></li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="page-section center">
+    <div class="wrap">
+      <h2>{t.committeesHeading}</h2>
+      <ol class="teams">
+        {site.teams.map((c, i) => (
+          <li class="team-row">
+            <span class="team-index">{String(i + 1).padStart(2, "0")}</span>
+            <h3>{c.name}</h3>
+            <p>{c.description}</p>
+            {c.members.length > 0 && (
+              <ul class="stack" aria-label={`${c.name} members`}>
+                {c.members.map((m) => (
+                  <li>
+                    {m.photo
+                      ? <img src={m.photo} alt={m.name} width="40" height="40" />
+                      : <><span aria-hidden="true">{initials(m.name)}</span><span class="sr-only">{m.name}</span></>}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Base>
