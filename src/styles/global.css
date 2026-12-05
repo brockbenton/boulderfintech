@@ -1,8 +1,7 @@
 /* Boulder Fintech. Plex Sans for text, Plex Mono for meta only. All spacing on a 4px grid. */
 :root {
   --gold: #cfb87c;
-  --gold-hover: #c2a965;
-  --gold-ink: #7a6428; /* gold as text on white, 5.6:1 */
+    --gold-ink: #7a6428; /* gold as text on white, 5.6:1 */
   --ink: #1a1a1a;
   --text-2: #55524c;
   --muted: #75716a; /* 4.9:1 on white */
@@ -45,8 +44,9 @@ a:hover { text-decoration-color: var(--ink); }
 .ext { width: 10px; height: 10px; flex: none; }
 
 /* buttons */
-.btn { display: inline-flex; align-items: center; height: 48px; padding: 0 20px; background: var(--gold); color: var(--ink); font: 500 16px var(--sans); text-decoration: none; border-radius: 8px; transition: background-color 150ms var(--ease), transform 150ms var(--ease); }
-.btn:hover { background: var(--gold-hover); }
+/* Pill button. Dark by default; the hero overrides it to off-white over the photo. */
+.btn { display: inline-flex; align-items: center; height: 48px; padding: 0 28px; background: var(--ink); color: #fff; font: 500 16px var(--sans); text-decoration: none; border-radius: 999px; transition: background-color 150ms var(--ease), transform 150ms var(--ease); }
+.btn:hover { background: #3a3835; }
 .btn:active { transform: scale(0.98); }
 .ocp { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; font: 400 13px var(--mono); letter-spacing: 0.04em; color: var(--ink); text-decoration: none; border: 1px solid var(--ink); border-radius: 4px; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
 .ocp:hover { background: var(--ink); color: #fff; }
@@ -86,7 +86,7 @@ a:hover { text-decoration-color: var(--ink); }
 .hero-full .meta { color: rgba(255, 255, 255, 0.7); margin-bottom: 16px; }
 .hero-full .lede { color: rgba(255, 255, 255, 0.85); font-size: 18px; line-height: 28px; max-width: 36rem; margin: 0; }
 /* hero buttons: pills, solid light primary + frosted secondary */
-.hero-full .btn { padding: 0 28px; border-radius: 999px; background: #f4f2ee; color: var(--ink); }
+.hero-full .btn { background: #f4f2ee; color: var(--ink); }
 .hero-full .btn:hover { background: #fff; }
 .hero-full .btn-ghost { padding: 0 28px; border-radius: 999px; border-color: rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.14); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .hero-full .btn-ghost:hover { background: rgba(255, 255, 255, 0.24); }
@@ -192,12 +192,6 @@ a:hover { text-decoration-color: var(--ink); }
 .story-line { max-width: 40rem; margin: 0 auto 24px; color: var(--ink); font-size: clamp(24px, 4vw, 36px); line-height: 1.2; letter-spacing: -0.02em; font-weight: 500; text-wrap: balance; }
 .story .lede-center { margin-bottom: 0; }
 @media (min-width: 641px) { .story { margin-top: 96px; padding: 96px 0; } }
-
-/* outlined mono button, same family as the OCP link but larger */
-.btn-line { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 24px; font: 400 14px var(--mono); letter-spacing: 0.04em; color: var(--ink); text-decoration: none; border: 1px solid var(--ink); border-radius: 4px; transition: background-color 150ms var(--ease), color 150ms var(--ease); }
-.btn-line .ext { width: 12px; height: 12px; }
-.btn-line:hover { background: var(--ink); color: #fff; }
-.btn-line:active { transform: scale(0.98); }
 
 /* join: when and where, big type. Space under the button matches the space above the heading. */
 .site-footer.tight { margin-top: 56px; }
