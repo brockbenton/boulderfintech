@@ -51,7 +51,7 @@ export const site = {
 
   email: "cublockchain@colorado.edu",
 
-  ocpUrl: "https://onchain-attendance-blue.vercel.app/",
+  ocpUrl: "https://ocprotocol.vercel.app/",
 
   // Set a url to "" to hide its icon.
   socials: [
