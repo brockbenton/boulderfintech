@@ -138,7 +138,8 @@ a:hover { text-decoration-color: var(--ink); }
 .marquee-set { display: flex; margin: 0; padding: 0; list-style: none; }
 .marquee-set li { flex: none; padding-right: 16px; }
 .logo-card { text-decoration: none; display: flex; align-items: center; justify-content: center; width: 160px; height: 72px; background: #fff; border: 1px solid var(--hairline); border-radius: 16px; transition: transform 200ms var(--ease), border-color 200ms var(--ease), opacity 200ms var(--ease); }
-.logo-card img { width: auto; max-width: 144px; object-fit: contain; }
+/* Phone: logos at 70% size with room around them (max 104px wide in a 160px card). Full size from 641px. */
+.logo-card img { width: auto; height: calc(var(--h) * 0.7px); max-width: 104px; object-fit: contain; }
 .logo-card .wordmark-text { font: 500 26px/1 var(--sans); color: var(--ink); letter-spacing: -0.02em; }
 .logo-card:focus-visible { outline-offset: -4px; border-radius: 16px; }
 @media (hover: hover) {
@@ -146,7 +147,7 @@ a:hover { text-decoration-color: var(--ink); }
   .belt:has(.logo-card:hover) .logo-card:not(:hover) { opacity: 0.5; }
 }
 @keyframes scroll { to { transform: translateX(-50%); } }
-@media (min-width: 641px) { .belt { padding: 96px 0; } .belt-head { margin-bottom: 48px; } .belt-head p { font-size: 20px; line-height: 28px; } .logo-card { width: 224px; height: 96px; } .logo-card img { max-width: 160px; } }
+@media (min-width: 641px) { .belt { padding: 96px 0; } .belt-head { margin-bottom: 48px; } .belt-head p { font-size: 20px; line-height: 28px; } .logo-card { width: 224px; height: 96px; } .logo-card img { height: calc(var(--h) * 1px); max-width: 160px; } }
 @media (prefers-reduced-motion: reduce) {
   .marquee { -webkit-mask-image: none; mask-image: none; }
   .marquee-track { animation: none; width: auto; }

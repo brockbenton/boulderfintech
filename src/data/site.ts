@@ -85,7 +85,7 @@ export const site = {
   exec: [
     { name: "Jack Brehmer", photo: "/assets/team/jack-brehmer.jpg", linkedin: "https://www.linkedin.com/in/jack-brehmer/", role: "President" },
     { name: "Brock Benton", photo: "/assets/team/brock-benton.jpg", linkedin: "https://www.linkedin.com/in/brockbenton", x: "https://x.com/brock4bc", website: "https://brockbenton.com", role: "Head of Strategy" },
-    { name: "Pelle Krabbenhöft", photo: "/assets/team/pelle-krabbenhoft.jpg", linkedin: "https://www.linkedin.com/in/pellekrab/", role: "Alumni Relations" },
+    { name: "Pelle Krabbenhöft", photo: "/assets/team/pelle-krabbenhoft.jpg", linkedin: "https://www.linkedin.com/in/pellekrab/", x: "https://x.com/pellekrab", role: "Alumni Relations" },
     { name: "Tyler Martin", photo: "/assets/team/tyler-martin.jpg", linkedin: "https://www.linkedin.com/in/tyler-martin3/", role: "Treasurer" },
   ] as Member[],
 
