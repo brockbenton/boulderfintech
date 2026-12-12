@@ -18,7 +18,9 @@ const links = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content={hero ? "#7a7066" : "#ffffff"} />
+    {hero
+      ? <><meta name="theme-color" content="#121212" media="(max-width: 640px)" /><meta name="theme-color" content="#7a7066" media="(min-width: 641px)" /></>
+      : <meta name="theme-color" content="#ffffff" />}
     <link rel="icon" type="image/svg+xml" href="/assets/mark.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
