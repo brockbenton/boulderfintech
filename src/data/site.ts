@@ -23,18 +23,20 @@ const photos = {
 
 // Partnerships. Add a name per organization.
 const partners: Partner[] = [
-  { name: "Stand With Crypto", url: "https://www.standwithcrypto.org" },
-  { name: "Polymarket", url: "https://polymarket.com" },
   { name: "Coinbase", url: "https://www.coinbase.com" },
+  { name: "Polymarket", url: "https://polymarket.com" },
   { name: "Ethereum Foundation", url: "https://ethereum.foundation" },
+  { name: "Stand With Crypto", url: "https://www.standwithcrypto.org" },
 ];
 
 // Conferences we've attended. Newest first. More to come: add a line per event.
 const conferences: Conference[] = [
-  { name: "University Blockchain Conference", detail: "2026", url: "https://www.universityblockchain.org" },
+  { name: "Rare Evo", detail: "2026", url: "https://rareevo.io" },
+  { name: "University Blockchain Conference", detail: "2025 to 2026", url: "https://www.universityblockchain.org" },
   { name: "Pennsylvania Blockchain Conference", detail: "2026", url: "https://pennblockchain.com" },
   { name: "ETHDenver", detail: "2024 to 2026", url: "https://ethdenver.com" },
-  { name: "Midwest Blockchain Conference", detail: "2025", url: "https://www.midwestblockchain.org" },
+  { name: "Devconnect Argentina", detail: "2025", url: "https://devconnect.org" },
+  { name: "ETHGlobal San Francisco", detail: "2024", url: "https://ethglobal.com" },
 ];
 
 
@@ -83,7 +85,7 @@ export const site = {
   exec: [
     { name: "Jack Brehmer", photo: "/assets/team/jack-brehmer.jpg", linkedin: "https://www.linkedin.com/in/jack-brehmer/", role: "President" },
     { name: "Brock Benton", photo: "/assets/team/brock-benton.jpg", linkedin: "https://www.linkedin.com/in/brockbenton", x: "https://x.com/brock4bc", website: "https://brockbenton.com", role: "Head of Strategy" },
-    { name: "Pelle Krabbenhöft", photo: "/assets/team/pelle-krabbenhoft.jpg", linkedin: "https://www.linkedin.com/in/pellekrab/", role: "Alumni Relations" },
+    { name: "Pelle Krabbenhöft", photo: "/assets/team/pelle-krabbenhoft.jpg", linkedin: "https://www.linkedin.com/in/pellekrab/", x: "https://x.com/pellekrab", role: "Alumni Relations" },
     { name: "Tyler Martin", photo: "/assets/team/tyler-martin.jpg", linkedin: "https://www.linkedin.com/in/tyler-martin3/", role: "Treasurer" },
   ] as Member[],
 

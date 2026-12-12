@@ -17,7 +17,7 @@ const scale = 1.25;
             <li>
               <ExternalLink class="logo-card" href={c.url} hint={!dup} tabindex={dup ? -1 : undefined}>
                 {c.logo
-                  ? <img src={c.logo} alt={dup ? "" : c.name} style={`height:${Math.round((c.height ?? 24) * scale)}px`} />
+                  ? <img src={c.logo} alt={dup ? "" : c.name} style={`--h:${Math.round((c.height ?? 24) * scale)}`} />
                   : <span class="wordmark-text">{c.name}</span>}
               </ExternalLink>
             </li>
